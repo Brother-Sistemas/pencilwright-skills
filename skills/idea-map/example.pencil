@@ -1,0 +1,16 @@
+view launch-plan
+clear
+mind plan "Launch the podcast" at=560,320
+mind goal "Goal" parent=plan
+mind g1 "500 listeners" parent=goal
+mind steps "Steps" parent=plan
+mind s1 "record 3 episodes" parent=steps
+mind s2 "pick a host" parent=steps
+mind risks "Risks" parent=plan
+mind r1 "bad audio" parent=risks
+mind r2 "no routine" parent=risks
+mind done "Decided" parent=plan
+mind d1 "weekly, on Tuesdays" parent=done
+fit
+fold all
+unfold steps

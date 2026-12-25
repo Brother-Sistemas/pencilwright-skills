@@ -1,0 +1,12 @@
+{
+  "name": "pencilwright-skills",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "pencilwright": "^2.0.0"
+  }
+}

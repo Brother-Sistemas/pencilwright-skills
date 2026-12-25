@@ -1,0 +1,16 @@
+view charged-twice
+clear
+add lifeline app "App" at=60,60 h=560
+add lifeline api "API" at=360,60 h=560 color=blue
+add lifeline pay "Payments" at=660,60 h=560 color=gray
+fittext
+link app -> api "POST /pay" y=170
+link api -> pay "charge()" y=230
+link pay --> api "ok, after 31 s" y=290
+link app -> api "POST /pay (retry)" y=380 color=red
+link api -> pay "charge() again" y=440 color=red
+link pay --> api "ok" y=500
+link api --> app "200" y=560
+tip "The app gives up after 30 s and retries. The API has no idempotency key." color=red
+fit
+trace app -> api -> pay -> api -> app color=orange

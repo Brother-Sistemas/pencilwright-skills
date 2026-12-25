@@ -1,0 +1,19 @@
+view architecture
+clear
+add actor reader "Reader" at=60,250
+add service web "Web app" "Next.js" at=300,240 color=blue fill=blue
+add service api "API" "Node.js" at=580,240 color=blue fill=blue
+add db db "Articles" "Postgres" at=880,90 color=teal fill=teal
+add queue jobs "Jobs" "Redis" at=870,410 color=orange fill=orange
+add service worker "Worker" "sends the digest" at=560,500 w=200 color=blue fill=blue
+add zone ours "Newsletter" around=web,api,db,jobs,worker pad=50 color=blue
+add box mail "Email provider" "external" at=1190,490 w=190 color=gray fill=gray
+link reader -> web "HTTPS"
+link web -> api "JSON"
+link api -> db "SQL"
+link api -> jobs "queues digest"
+link jobs -> worker "takes job"
+link worker -> mail "SMTP"
+tip "The queue keeps email out of the request: a slow provider never blocks a reader." color=green
+fit
+trace reader -> web -> api -> jobs -> worker -> mail color=blue

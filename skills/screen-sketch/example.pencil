@@ -1,0 +1,16 @@
+view booking-screen
+clear
+add zone frame "Book a table" at=80,60 w=560 h=600
+add text title "Friday, 8 pm" at=120,120 w=300 h=40
+add box people "2 people" at=120,190 w=200 h=50
+add box photo "photo of the room" at=120,270 w=480 h=170 fill=hatch
+add box area "Window or patio" at=120,470 w=480 h=50
+add service book "Book now" at=120,560 w=480 h=60 fill=solid color=blue
+add note why1 "Date first: it decides everything below" at=740,90 w=230 h=90
+add note why2 "One main action, always in the same place" at=740,540 w=230 h=90
+link why1 --> title
+link why2 --> book
+fit
+spotlight book
+pause 1200
+spotlight off
