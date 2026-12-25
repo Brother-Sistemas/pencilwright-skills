@@ -18,4 +18,6 @@ For a bug, separate what you saw (a log, a test, the code) from what you suspect
 
 When the user accepts a fix, draw it in a second view named `after`, so both can be compared.
 
+Before drawing, open the board and read it with `scene`. Use a new view if something is already there: never clear a drawing the user did not ask you to replace.
+
 See [example.pencil](example.pencil) for the expected result.

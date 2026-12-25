@@ -16,4 +16,6 @@ A sketch exists to be argued with. Keep it rough, fast and easy to change.
 
 The user can drag shapes. Read the board again with `scene` before changing anything, and keep what they moved.
 
+Before drawing, open the board and read it with `scene`. Use a new view if something is already there: never clear a drawing the user did not ask you to replace.
+
 See [example.pencil](example.pencil) for the expected result.
